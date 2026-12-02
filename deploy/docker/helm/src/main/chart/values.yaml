@@ -27,6 +27,29 @@ global:
 
   cluster:
 
+    networkPolicy:
+      ## @param global.cluster.networkPolicy.enabled Enable NetworkPolicies (ingress only, opt-in)
+      enabled: false
+      ## @param global.cluster.networkPolicy.strict Deny access instead of allowing the whole namespace if a chart has no clients configured
+      strict: false
+      ingressController:
+        ## @param global.cluster.networkPolicy.ingressController.namespaceSelector [object] Set namespace selector of the ingress controller
+        namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: ingress-nginx
+      istioGateway:
+        ## @param global.cluster.networkPolicy.istioGateway.namespaceSelector [object] Set namespace selector of the istio ingress gateway
+        namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: istio-system
+      prometheus:
+        ## @param global.cluster.networkPolicy.prometheus.namespaceSelector [object] Set namespace selector of prometheus
+        namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: cattle-monitoring-system
+      ## @param global.cluster.networkPolicy.extraIngress Set additional ingress rules for all network policies
+      extraIngress: []
+
     istio:
       ## @param global.cluster.istio.enabled Enable Istio Service mesh
       enabled: false
@@ -75,6 +98,14 @@ edusharing_rediscluster:
 
   ## @param edusharing_rediscluster.nameOverride Override edusharing rediscluster name
   nameOverride: &redisclusterNameOverride edusharing-rediscluster
+
+  networkPolicy:
+    ## @param edusharing_rediscluster.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
+      - edusharing-services-connector-service
+      - edusharing-services-rendering-service
+      - edusharing-services-rendering2-service
 
   image:
     ## @param edusharing_rediscluster.image.name Set rediscluster image name
@@ -131,6 +162,14 @@ edusharing_repository:
 
     ## @param edusharing_repository.edusharing_repository_service.nameOverride Override repository service name
     nameOverride: &repositoryNameOverride edusharing-repository-service
+
+    networkPolicy:
+      ## @param edusharing_repository.edusharing_repository_service.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+      clients:
+        - edusharing-repository-search-elastic-tracker
+        - edusharing-services-connector-service
+        - edusharing-services-rendering-service
+        - edusharing-services-rendering2-service
 
     service:
       port:

@@ -33,6 +33,11 @@ edusharing_repository_antivirus:
   ## @param edusharing_repository_antivirus.nameOverride Override antivirus repository name
   nameOverride: &antivirusNameOverride edusharing-repository-antivirus
 
+  networkPolicy:
+    ## @param edusharing_repository_antivirus.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
+
   service:
 
     port:
@@ -48,6 +53,11 @@ edusharing_repository_postgresql:
 
   ## @param edusharing_repository_postgresql.nameOverride Override postgresql repository name
   nameOverride: *postgresqlNameOverride
+
+  networkPolicy:
+    ## @param edusharing_repository_postgresql.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
 
   image:
     ## @param edusharing_repository_postgresql.image.name Set postgresql repository image name
@@ -116,6 +126,11 @@ edusharing_repository_rediscluster:
   ## @param edusharing_repository_rediscluster.nameOverride Override repository rediscluster name
   nameOverride: &redisclusterNameOverride edusharing-repository-rediscluster
 
+  networkPolicy:
+    ## @param edusharing_repository_rediscluster.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
+
   image:
     ## @param edusharing_repository_rediscluster.image.name Set repository rediscluster image name
     name: ${docker.edu_sharing.community.common.redis-cluster.name}
@@ -165,6 +180,11 @@ edusharing_repository_mongo:
 
   ## @param edusharing_repository_mongo.nameOverride Override mongo repository name
   nameOverride: &mongoNameOverride edusharing-repository-mongo
+
+  networkPolicy:
+    ## @param edusharing_repository_mongo.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
 
   image:
     ## @param edusharing_repository_mongo.image.name Set repository rediscluster image name
@@ -225,6 +245,12 @@ edusharing_repository_search_elastic_index:
   ## @param edusharing_repository_search_elastic_index.nameOverride Override search elastic index repository name
   nameOverride: &searchElasticNameOverride edusharing-repository-search-elastic-index
 
+  networkPolicy:
+    ## @param edusharing_repository_search_elastic_index.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
+      - edusharing-repository-search-elastic-tracker
+
   service:
 
     port:
@@ -240,6 +266,11 @@ edusharing_repository_transform:
 
   ## @param edusharing_repository_transform.nameOverride Override transform repository name
   nameOverride: &transformNameOverride edusharing-repository-transform
+
+  networkPolicy:
+    ## @param edusharing_repository_transform.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
 
   service:
 
@@ -257,6 +288,11 @@ edusharing_repository_transform_aio:
   ## @param edusharing_repository_transform_aio.nameOverride Override transform_aio repository name
   nameOverride: &transformAIONameOverride edusharing-repository-transform-aio
 
+  networkPolicy:
+    ## @param edusharing_repository_transform_aio.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
+
   service:
 
     port:
@@ -273,6 +309,11 @@ edusharing_repository_transform_es:
   ## @param edusharing_repository_transform_es.nameOverride Override transform_es repository name
   nameOverride: &transformESNameOverride edusharing-repository-transform-es
 
+  networkPolicy:
+    ## @param edusharing_repository_transform_es.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-service
+
   service:
 
     port:
@@ -288,6 +329,11 @@ edusharing_repository_service:
 
   ## @param edusharing_repository_service.nameOverride Override repository service name
   nameOverride: &serviceNameOverride edusharing-repository-service
+
+  networkPolicy:
+    ## @param edusharing_repository_service.networkPolicy.clients Set app names of the pods allowed to connect, must match the nameOverride of the clients
+    clients:
+      - edusharing-repository-search-elastic-tracker
 
   image:
     ## @param edusharing_repository_service.image.repository Set repository service image repository
