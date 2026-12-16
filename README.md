@@ -27,11 +27,23 @@ Please provide such concerns via mail to security@edu-sharing.com
 
 Thanks!
 
+## Frontend SBOM
+
+The build writes `WEB-INF/sbom/frontend.cdx.json` (CycloneDX, production npm dependencies) via the npm script `sbom`.
+
+- Overlay projects get the script from the core sources (core versions that contain the `sbom` script).
+- Native projects must add `@cyclonedx/cyclonedx-npm` (pinned to exactly `7.0.1`) as a devDependency and the `sbom` script to their `package.json`, otherwise the step is skipped (`--if-present`):
+
+```
+"sbom": "cyclonedx-npm --omit dev --output-reproducible --output-format JSON --output-file dist/WEB-INF/sbom/frontend.cdx.json"
+```
+
 # Maven Git Workflow
 
 Maven artifacts, Docker images, Helm charts, etc., are versioned based on the Git branch name or tag.  
 From `maven/fixes/10.0`, the artifact is built with the version `<artifactid>:maven-fixes-10.0-SNAPSHOT`.
 
+## Feature Branch Workflow
 
 Feature branches are treated specially.  
 Feature branches following the pattern `maven/feature/<version>-My-Fancy-Feature` also produce Maven artifacts with the version  

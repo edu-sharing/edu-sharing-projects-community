@@ -168,6 +168,17 @@
                   <arguments>run print-licenses</arguments>
                 </configuration>
               </execution>
+              <!-- "if-present" flag: core versions without the sbom script and native projects without it must still build -->
+              <execution>
+                <id>sbom</id>
+                <goals>
+                  <goal>npm</goal>
+                </goals>
+                <phase>process-classes</phase>
+                <configuration>
+                  <arguments>run sbom --if-present</arguments>
+                </configuration>
+              </execution>
             </executions>
           </plugin>
 
@@ -326,6 +337,17 @@
                 <phase>process-classes</phase>
                 <configuration>
                   <arguments>run print-licenses</arguments>
+                </configuration>
+              </execution>
+              <!-- "if-present" flag: core versions without the sbom script and native projects without it must still build -->
+              <execution>
+                <id>sbom</id>
+                <goals>
+                  <goal>npm</goal>
+                </goals>
+                <phase>process-classes</phase>
+                <configuration>
+                  <arguments>run sbom --if-present</arguments>
                 </configuration>
               </execution>
             </executions>
